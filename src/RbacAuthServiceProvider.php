@@ -60,7 +60,7 @@ class RbacAuthServiceProvider extends AuthServiceProvider
         Gate::define(Permission::VIEW_RECORD_PERMISSION, function (RbacUserInterface $user, ?RbacModelInterface $model = null) {
             return $user->hasAccess([
                 Permission::VIEW_RECORD_PERMISSION
-            ]) || !empty($model) ? $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute() : false;
+            ]) || (!empty($model) && $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute());
         });
 
         Gate::define(Permission::CREATE_RECORD_PERMISSION, function (RbacUserInterface $user) {
@@ -72,13 +72,13 @@ class RbacAuthServiceProvider extends AuthServiceProvider
         Gate::define(Permission::UPDATE_RECORD_PERMISSION, function (RbacUserInterface $user, ?RbacModelInterface $model = null) {
             return $user->hasAccess([
                 Permission::UPDATE_RECORD_PERMISSION
-            ]) || !empty($model) ? $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute() : false;
+            ]) || (!empty($model) && $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute());
         });
 
         Gate::define(Permission::DELETE_RECORD_PERMISSION, function (RbacUserInterface $user, ?RbacModelInterface $model = null) {
             return $user->hasAccess([
                 Permission::DELETE_RECORD_PERMISSION
-            ]) || !empty($model) ? $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute() : false;
+            ]) || (!empty($model) && $user->getMemberKeyAttribute() == $model->getAuthorIdAttribute());
         });
 
         Gate::define(Permission::PUBLISH_RECORD_PERMISSION, function (RbacUserInterface $user) {

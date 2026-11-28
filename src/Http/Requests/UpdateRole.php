@@ -39,16 +39,17 @@ class UpdateRole extends FormRequest
                 'regex:/^[\w\s\-]+$/',
                 'min:3',
                 'max:191',
-                Rule::unique('roles')->where('id', '<>', $id),
+                Rule::unique('roles')->ignore($id),
             ],
             'description' => [
                 'required',
                 'string',
                 'min:3',
                 'max:191',
-                Rule::unique('roles')->where('id', '<>', $id),
+                Rule::unique('roles')->ignore($id),
             ],
             'permissions' => 'required|array',
+            'permissions.*' => 'integer|exists:permissions,id',
         ];
     }
 
@@ -61,6 +62,8 @@ class UpdateRole extends FormRequest
     {
         return [
             'required' => __('rbac::validation.required'),
+            'integer' => __('rbac::validation.integer'),
+            'exists' => __('rbac::validation.exists'),
             'string' => __('rbac::validation.string'),
             'regex' => __('rbac::validation.regex'),
             'min' => __('rbac::validation.min'),
@@ -80,6 +83,7 @@ class UpdateRole extends FormRequest
             'name' => __('rbac::main.name'),
             'description' => __('rbac::main.description'),
             'permissions' => __('rbac::permissions.permissions'),
+            'permissions.*' => __('rbac::permissions.permissions'),
         ];
     }
 }

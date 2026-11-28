@@ -37,7 +37,7 @@
                     [
                         'label' => __('rbac::main.name'),
                         'value' => function ($role) {
-                            return '<a href="' . route('show_role', ['id' => $role->id]) . '">' . $role->name .'</a>';
+                            return '<a href="' . route('show_role', ['id' => $role->id]) . '">' . e($role->name) .'</a>';
                         },
                         'filter' => [
                             'class' => Itstructure\GridView\Filters\TextFilter::class,
@@ -61,7 +61,7 @@
                         'value' => function ($role) {
                             $output = '<ul class="list-group list-group-flush">';
                             foreach($role->permissions as $permission) {
-                                $output .= '<li class="list-group-item p-2"><a href="' . route('show_permission', ['id' => $permission->id]) . '">' . $permission->name . '</a></li>';
+                                $output .= '<li class="list-group-item p-2"><a href="' . route('show_permission', ['id' => $permission->id]) . '">' . e($permission->name) . '</a></li>';
                             }
                             return $output . '</ul>';
                         },

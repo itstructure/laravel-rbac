@@ -67,7 +67,8 @@ class AdminCommand extends Command
             $adminRoleId = Role::where('slug', Role::ADMIN_ROLE)->firstOrFail()->id;
 
             /** @var RbacUserInterface $adminUser */
-            $adminUser->roles()->attach([
+            // syncWithoutDetaching: no error, if the user already has the admin role
+            $adminUser->roles()->syncWithoutDetaching([
                 $adminRoleId
             ]);
 

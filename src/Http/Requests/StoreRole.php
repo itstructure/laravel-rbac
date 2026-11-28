@@ -34,6 +34,7 @@ class StoreRole extends FormRequest
             'name' => 'required|string|regex:/^[\w\s\-]+$/|min:3|max:191|unique:roles',
             'description' => 'required|string|min:3|max:191|unique:roles',
             'permissions' => 'required|array',
+            'permissions.*' => 'integer|exists:permissions,id',
         ];
     }
 
@@ -46,6 +47,8 @@ class StoreRole extends FormRequest
     {
         return [
             'required' => __('rbac::validation.required'),
+            'integer' => __('rbac::validation.integer'),
+            'exists' => __('rbac::validation.exists'),
             'string' => __('rbac::validation.string'),
             'regex' => __('rbac::validation.regex'),
             'min' => __('rbac::validation.min'),
@@ -65,6 +68,7 @@ class StoreRole extends FormRequest
             'name' => __('rbac::main.name'),
             'description' => __('rbac::main.description'),
             'permissions' => __('rbac::permissions.permissions'),
+            'permissions.*' => __('rbac::permissions.permissions'),
         ];
     }
 }

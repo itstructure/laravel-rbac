@@ -1,0 +1,5 @@
+# These files are not needed in the projects where the package is installed.
+# They are excluded from the archive, which Composer downloads by default (see README, "Tests").
+/tests            export-ignore
+/.github          export-ignore
+/phpunit.xml.dist export-ignore

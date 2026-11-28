@@ -43,7 +43,9 @@ class CreateUserRoleTable extends Migration
 
         $userModelKeyName = $userNewModel->getAuthIdentifierName();
 
-        $userTablePrimaryType = Schema::getConnection()->getSchemaBuilder()->getColumnType($userModelTable, $userModelKeyName);
+        $userTablePrimaryType = Helper::normalizePrimaryType(
+            Helper::retrieveColumnType(Schema::getConnection(), $userModelTable, $userModelKeyName)
+        );
 
         Helper::checkUserTablePrimaryType($userTablePrimaryType, $userModelKeyName, $userModelTable);
 

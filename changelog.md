@@ -1,5 +1,23 @@
 ### CHANGE LOG:
 
+**3.1.0 November 28, 2026:**
+- Fix record gates `view-record`, `update-record`, `delete-record` (wrong operator precedence): a user with the permission was not allowed to work with a record of another author, and a call without a record made an error.
+- Fix security: if the application did not publish the config, the RBAC routes were left without `can:administrate` middleware (the config was merged too late). Now the config is merged in `register()`.
+- Fix security (XSS): a user name was displayed without escaping in the users list. **Note!** If you published views, publish them again: `php artisan rbac:publish --only=views --force`.
+- Fix security: updating user roles filled any user attributes from the request (name, email, password). Now only roles are changed.
+- Fix: the protection "an admin can not take away his only admin role" worked only in the form. Now it is checked on the server too.
+- Fix: role and permission update did not check unique values right (`Rule::unique()->where('id', '<>', $id)`), and on PostgreSQL it made an error. Now `Rule::unique()->ignore($id)` is used.
+- Fix: the `user_role` migration does not need `doctrine/dbal` package anymore (it was needed in Laravel 8, 9, 10, but was not in dependencies). The primary key type of the users table is taken by a plain SQL query to the database schema. So also an `enum` column in the users table does not break the migration, and it works on PostgreSQL and on MySQL with `int` primary key in Laravel 11+ (there Laravel returns database specific type names `int8`, `int4`, `int`).
+- Fix: `php artisan config:cache` did not work, because the default `memberNameAttributeKey` was a callback. Now it is `'name'`. A string can be a column or a model accessor now. **Note!** If you published the config and use `config:cache`, change a callback to a string.
+- Fix: not existing role or permission identifiers made an error 500, now they are a validation error.
+- Fix: `php artisan rbac:admin` failed, if the user already had the admin role.
+- Add Bootstrap 5 support. Bootstrap 4 is supported as before: form views have classes for both versions (`form-group mb-3`, `form-label`). jQuery is not needed.
+- Require `itstructure/laravel-grid-view` `^1.3.1` (escaping of output, filters and sorting only by grid columns, Bootstrap 5 support).
+- Add tests (PHPUnit + Orchestra Testbench) for all supported PHP and Laravel versions, on SQLite, PostgreSQL and MySQL.
+- Add GitHub Actions workflow to run tests and a tests badge to README.
+- Add `.gitattributes` to exclude tests from the package archive.
+- Add "Tests" section to README and description of the record gates.
+
 **3.0.20 June 20, 2026:**
 - Solve issue for php 8.4+ when implicitly marking parameter as nullable is deprecated.
 

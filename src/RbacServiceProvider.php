@@ -19,6 +19,10 @@ class RbacServiceProvider extends ServiceProvider
 {
     public function register()
     {
+        // The config must be merged before the routes are registered: routes.php reads "rbac.routesMainPermission".
+        // Else, if the application did not publish the config, the routes are left without the "can:administrate" middleware.
+        $this->mergeConfigFrom($this->packagePath('config/rbac.php'), 'rbac');
+
         $this->app->register(RbacRouteServiceProvider::class);
         $this->app->register(RbacAuthServiceProvider::class);
         $this->app->register(GridViewServiceProvider::class);
@@ -117,8 +121,6 @@ class RbacServiceProvider extends ServiceProvider
         $this->publishes([
             $configPath => config_path('rbac.php'),
         ], 'config');
-
-        $this->mergeConfigFrom($configPath, 'rbac');
     }
 
     /**

@@ -6,8 +6,6 @@ return [
     'adminUserId' => null, // You must set it. This is the initial user id, which must be an administrator, at least at the first stage.
     'routesMainPermission' => Itstructure\LaRbac\Models\Permission::ADMINISTRATE_PERMISSION,  // You can change it
     'routesAuthMiddlewares' => ['auth'],  // You can change it
-    'memberNameAttributeKey' => function ($row) { // You can change it. And can simply set 'memberNameAttributeKey' => 'name'
-        return $row->name;
-    },
+    'memberNameAttributeKey' => 'name', // You can change it. It can be a user attribute name or a callback, but a callback breaks "php artisan config:cache"
     'rowsPerPage' => 10,
 ];

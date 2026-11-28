@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-12">
-        <label for="roles_form_group">{!! __('rbac::roles.roles') !!}</label>
-        <div class="form-group" id="roles_form_group">
+        <label class="form-label" for="roles_form_group">{!! __('rbac::roles.roles') !!}</label>
+        <div class="form-group mb-3" id="roles_form_group">
             @foreach($allRoles as $key => $role)
                 <div class="form-check">
                     <input class="form-check-input @if($errors->has('roles')) is-invalid @endif" type="checkbox" name="roles[]" value="{{ $role->id }}" id="role_checkbox_{{$key}}"

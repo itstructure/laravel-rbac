@@ -3,8 +3,10 @@
 namespace Itstructure\LaRbac\Http\Controllers;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Gate;
+use Itstructure\LaRbac\Classes\MemberToRole;
 use Itstructure\LaRbac\Helpers\Helper;
-use Itstructure\LaRbac\Models\Role;
+use Itstructure\LaRbac\Models\{Permission, Role};
 use Itstructure\LaRbac\Http\Requests\{
     UpdateUser as UpdateUserRequest,
     Delete as DeleteUserRequest
@@ -72,9 +74,30 @@ class UserController extends Controller
      */
     public function update(int $id, UpdateUserRequest $request)
     {
-        $this->findOrFail($id)
-            ->fill($request->all())
-            ->save();
+        $user = $this->findOrFail($id);
+
+        $requestedRoleIds = array_map('intval', (array)$request->input('roles', []));
+        $currentRoleIds = array_map('intval', $user->roles()->pluck('roles.id')->toArray());
+
+        $newRoleIds = [];
+        foreach (Role::whereIn('id', array_unique(array_merge($requestedRoleIds, $currentRoleIds)))->get() as $role) {
+            $wanted = in_array((int)$role->id, $requestedRoleIds, true);
+            $has = in_array((int)$role->id, $currentRoleIds, true);
+
+            // A role, which the current user can not assign (for example his only admin role),
+            // keeps its current state. The same as the disabled checkbox in the form.
+            if ($wanted !== $has && Gate::denies(Permission::ASSIGN_ROLE_FLAG, MemberToRole::make($user, $role))) {
+                $wanted = $has;
+            }
+
+            if ($wanted) {
+                $newRoleIds[] = (int)$role->id;
+            }
+        }
+
+        // Only roles are changed here. Other user attributes from the request (name, email, password) are not filled.
+        $user->roles = $newRoleIds;
+        $user->save();
 
         return redirect()->route('show_user', compact('id'));
     }

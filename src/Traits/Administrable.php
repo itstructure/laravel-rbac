@@ -45,7 +45,8 @@ trait Administrable
         }
 
         if (is_string($userNameAttributeKey)) {
-            return $this->attributes[$userNameAttributeKey];
+            // getAttribute(): it can be a table column or a model accessor (for example "full_name" by getFullNameAttribute())
+            return (string)$this->getAttribute($userNameAttributeKey);
         }
 
         if (is_callable($userNameAttributeKey)) {

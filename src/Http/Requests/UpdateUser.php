@@ -32,6 +32,7 @@ class UpdateUser extends FormRequest
     {
         return [
             'roles' => 'required|array',
+            'roles.*' => 'integer|exists:roles,id',
         ];
     }
 
@@ -44,6 +45,8 @@ class UpdateUser extends FormRequest
     {
         return [
             'required' => __('rbac::validation.required'),
+            'integer' => __('rbac::validation.integer'),
+            'exists' => __('rbac::validation.exists'),
         ];
     }
 
@@ -55,7 +58,8 @@ class UpdateUser extends FormRequest
     public function attributes()
     {
         return [
-            'roles' => __('rbac::roles.roles')
+            'roles' => __('rbac::roles.roles'),
+            'roles.*' => __('rbac::roles.roles'),
         ];
     }
 }

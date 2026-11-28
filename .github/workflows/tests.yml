@@ -1,0 +1,79 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }} - ${{ matrix.db }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.3', laravel: '8.*', testbench: '6.*', db: 'sqlite' }
+          - { php: '7.4', laravel: '8.*', testbench: '6.*', db: 'sqlite' }
+          - { php: '8.1', laravel: '8.*', testbench: '6.*', db: 'sqlite' }
+          - { php: '8.0', laravel: '9.*', testbench: '7.*', db: 'sqlite' }
+          - { php: '8.1', laravel: '10.*', testbench: '8.*', db: 'sqlite' }
+          - { php: '8.2', laravel: '11.*', testbench: '9.*', db: 'sqlite' }
+          - { php: '8.3', laravel: '12.*', testbench: '10.*', db: 'sqlite' }
+          - { php: '8.4', laravel: '12.*', testbench: '10.*', db: 'sqlite' }
+          - { php: '8.3', laravel: '13.*', testbench: '11.*', db: 'sqlite' }
+          - { php: '8.4', laravel: '13.*', testbench: '11.*', db: 'sqlite' }
+          - { php: '8.5', laravel: '13.*', testbench: '11.*', db: 'sqlite' }
+          # Real database servers: the migrations check the users table primary key type
+          - { php: '8.4', laravel: '13.*', testbench: '11.*', db: 'pgsql' }
+          - { php: '8.4', laravel: '13.*', testbench: '11.*', db: 'mysql' }
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: rbac_test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: secret
+          MYSQL_DATABASE: rbac_test
+        ports:
+          - 3306:3306
+        options: --health-cmd "mysqladmin ping -psecret" --health-interval 5s --health-timeout 5s --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, pdo_sqlite, pdo_pgsql, pdo_mysql
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          # Old Laravel versions have security advisories, new Composer refuses to install them. Allow them for the test install only.
+          # Old Composer has no such settings and does not block anything, so errors are ignored.
+          composer config policy.advisories.block false || composer config audit.block-insecure false || true
+          composer require --no-update --no-interaction "laravel/framework:${{ matrix.laravel }}"
+          composer require --dev --no-update --no-interaction "orchestra/testbench:${{ matrix.testbench }}"
+          composer update --prefer-dist --no-interaction --no-progress --no-plugins
+
+      - name: Run tests (SQLite)
+        if: matrix.db == 'sqlite'
+        run: vendor/bin/phpunit
+
+      - name: Run tests (${{ matrix.db }})
+        if: matrix.db != 'sqlite'
+        env:
+          RBAC_TEST_DB: ${{ matrix.db }}
+          RBAC_TEST_DB_HOST: 127.0.0.1
+          RBAC_TEST_DB_PORT: ${{ matrix.db == 'pgsql' && '5432' || '3306' }}
+          RBAC_TEST_DB_USERNAME: ${{ matrix.db == 'pgsql' && 'postgres' || 'root' }}
+          RBAC_TEST_DB_PASSWORD: secret
+        run: vendor/bin/phpunit

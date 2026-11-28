@@ -37,7 +37,7 @@
                     [
                         'label' => __('rbac::main.name'),
                         'value' => function ($permission) {
-                            return '<a href="' . route('show_permission', ['id' => $permission->id]) . '">' . $permission->name .'</a>';
+                            return '<a href="' . route('show_permission', ['id' => $permission->id]) . '">' . e($permission->name) .'</a>';
                         },
                         'filter' => [
                             'class' => Itstructure\GridView\Filters\TextFilter::class,

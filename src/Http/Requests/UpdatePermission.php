@@ -39,14 +39,14 @@ class UpdatePermission extends FormRequest
                 'regex:/^[\w\s\-]+$/',
                 'min:3',
                 'max:191',
-                Rule::unique('permissions')->where('id', '<>', $id),
+                Rule::unique('permissions')->ignore($id),
             ],
             'description' => [
                 'required',
                 'string',
                 'min:3',
                 'max:191',
-                Rule::unique('permissions')->where('id', '<>', $id),
+                Rule::unique('permissions')->ignore($id),
             ],
         ];
     }
