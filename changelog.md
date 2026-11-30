@@ -1,5 +1,8 @@
 ### CHANGE LOG:
 
+**3.1.1 November 30, 2026:**
+- Scrutinizer: update the checksum of the Composer installer (Composer changed the installer).
+
 **3.1.0 November 28, 2026:**
 - Fix record gates `view-record`, `update-record`, `delete-record` (wrong operator precedence): a user with the permission was not allowed to work with a record of another author, and a call without a record made an error.
 - Fix security: if the application did not publish the config, the RBAC routes were left without `can:administrate` middleware (the config was merged too late). Now the config is merged in `register()`.
