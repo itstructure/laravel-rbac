@@ -1,5 +1,8 @@
 ### CHANGE LOG:
 
+**3.1.2 December 1, 2026:**
+- LICENSE: copyright years 2018-2026.
+
 **3.1.1 November 30, 2026:**
 - Scrutinizer: update the checksum of the Composer installer (Composer changed the installer).
 
