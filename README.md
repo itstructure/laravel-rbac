@@ -17,6 +17,8 @@
 
 ![RBAC package structure](https://github.com/itstructure/laravel-rbac/blob/master/laravel_rbac_structure_en.jpg)
 
+**Building an admin panel?** See also [Laravel Media File Uploader](https://github.com/itstructure/laravel-media-file-uploader): a ready file manager with albums, thumbnails, local or S3 storage and a file picker for your forms.
+
 ## 2 Dependencies
 
 - laravel 8+ | 9+ | 10+ | 11+ | 12+ | 13+
@@ -36,7 +38,7 @@ Version **2.x** is for laravel **6** or **7**. You can use branch `laravel67-rba
 
 Run the composer command:
 
-`composer require itstructure/laravel-rbac "^3.1.2"`
+`composer require itstructure/laravel-rbac "^3.1.3"`
 
 ### 3.2 Next internal installation steps
 

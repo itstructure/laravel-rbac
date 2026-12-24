@@ -1,5 +1,8 @@
 ### CHANGE LOG:
 
+**3.1.3 December 24, 2026:**
+- README: add a link to Laravel Media File Uploader.
+
 **3.1.2 December 1, 2026:**
 - LICENSE: copyright years 2018-2026.
 
